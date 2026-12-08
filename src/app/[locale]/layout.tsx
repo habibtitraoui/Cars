@@ -7,6 +7,7 @@ import {MotionProvider} from '@/components/providers/MotionProvider';
 import {Preloader} from '@/components/layout/Preloader';
 import {Header} from '@/components/layout/Header';
 import {Footer} from '@/components/layout/Footer';
+import {GlowOrb} from '@/components/ui/glow-orb';
 
 // Typography — bundled via npm (no external font CDN at runtime)
 import '@fontsource-variable/archivo';
@@ -98,6 +99,8 @@ export default async function LocaleLayout({children, params}: Props) {
               {t('skipToContent')}
             </a>
             <Preloader />
+            {/* Uilora — ambient champagne light trailing the cursor */}
+            <GlowOrb />
             <Header />
             <main
               id="main-content"

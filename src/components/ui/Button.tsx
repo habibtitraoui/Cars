@@ -1,11 +1,12 @@
 import {Link} from '@/i18n/navigation';
 import {cn} from '@/lib/utils';
+import {ButtonShine} from '@/components/ui/button-shine';
 import type {ComponentProps} from 'react';
 
 type Variant = 'gold' | 'outline' | 'ghost' | 'dark';
 
 const base =
-  'group inline-flex items-center justify-center gap-3 font-body text-[0.75rem] font-medium uppercase tracking-[0.22em] transition-all duration-500 ease-luxe focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold select-none';
+  'group relative inline-flex items-center justify-center gap-3 font-body text-[0.75rem] font-medium uppercase tracking-[0.22em] transition-all duration-500 ease-luxe focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold select-none';
 
 const variants: Record<Variant, string> = {
   gold: 'bg-gold text-midnight hover:bg-gold-light active:bg-gold-deep px-7 py-4',
@@ -49,10 +50,13 @@ export function Button(props: LinkProps | ButtonProps) {
   const {variant = 'gold', size = 'md', className, children, ...rest} = props;
 
   if ('href' in props && props.href !== undefined) {
-    const {href, ...linkRest} = rest as Omit<ComponentProps<typeof Link>, 'className' | 'children'>;
+    const {href, ...linkRest} = rest as Omit<
+      ComponentProps<typeof Link>,
+      'className' | 'children'
+    >;
     return (
       <Link href={href} className={buttonClassName(variant, size, className)} {...linkRest}>
-        {children}
+        <ButtonShine>{children}</ButtonShine>
         <ArrowGlyph />
       </Link>
     );
@@ -61,7 +65,7 @@ export function Button(props: LinkProps | ButtonProps) {
   const {type = 'button', ...buttonRest} = rest as React.ComponentProps<'button'>;
   return (
     <button type={type} className={buttonClassName(variant, size, className)} {...buttonRest}>
-      {children}
+      <ButtonShine>{children}</ButtonShine>
       <ArrowGlyph />
     </button>
   );
@@ -74,7 +78,7 @@ function ArrowGlyph() {
       aria-hidden="true"
       viewBox="0 0 24 24"
       fill="none"
-      className="h-3.5 w-3.5 shrink-0 rtl:-scale-x-100"
+      className="relative z-10 h-3.5 w-3.5 shrink-0 rtl:-scale-x-100"
     >
       <path
         d="M4 12h15m0 0-5.5-5.5M19 12l-5.5 5.5"

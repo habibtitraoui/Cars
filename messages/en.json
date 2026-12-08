@@ -148,6 +148,7 @@
     "eyebrow": "Begin",
     "title": "Your next motorcar is waiting",
     "description": "Tell us what you drive today — or what you have always wanted to. We will arrange everything else.",
+    "rotor": ["Private viewings", "Worldwide delivery", "Bespoke sourcing"],
     "primary": "Book a private viewing",
     "secondary": "Contact the house"
   },

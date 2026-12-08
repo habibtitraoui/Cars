@@ -3,6 +3,7 @@ import {Link} from '@/i18n/navigation';
 import {showroom} from '@/data/showroom';
 import {BackToTop} from './BackToTop';
 import {cn} from '@/lib/utils';
+import ShimmerText from '@/components/ui/shimmer-text';
 
 const NAV_ITEMS = [
   {key: 'home', href: '/'},
@@ -58,12 +59,12 @@ export async function Footer() {
             href="/"
             className="inline-flex items-baseline gap-2 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold"
           >
-            <span
-              className="font-display text-lg font-semibold tracking-[0.34em] text-ivory"
-              dir="ltr"
-            >
-              OBSIDIAN
-            </span>
+            {/* Uilora — perpetual champagne glint across the wordmark */}
+            <ShimmerText
+              text="OBSIDIAN"
+              color="#d4a84f"
+              className="font-display text-lg font-semibold tracking-[0.34em]"
+            />
             <span className="h-1.5 w-1.5 shrink-0 bg-gold" aria-hidden="true" />
           </Link>
           <p className="mt-5 max-w-sm text-sm leading-relaxed text-ivory-faint">
