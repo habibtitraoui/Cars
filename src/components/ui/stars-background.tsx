@@ -3,20 +3,23 @@
 import * as React from 'react';
 import {
   type HTMLMotionProps,
+  MotionConfig,
   motion,
   useInView,
   useMotionValue,
+  useReducedMotion,
   useSpring,
   type SpringOptions,
   type Transition,
 } from 'motion/react';
 
-import {
-  ReducedMotionConfig,
-  useShouldReduceMotion,
-} from '@animate-ui/react/utils/motion';
-import { usePageVisible } from '@animate-ui/react/utils/use-page-visible';
+import { usePageVisible } from '@/lib/motion-utils';
 import { cn } from '@/lib/utils';
+
+/** Animate UI's `ReducedMotionConfig` with default ("user") settings. */
+function ReducedMotionConfig({ children }: { children: React.ReactNode }) {
+  return <MotionConfig reducedMotion="user">{children}</MotionConfig>;
+}
 
 const StarsInViewContext = React.createContext(true);
 
@@ -50,7 +53,7 @@ function StarLayerContent({
 
   const inView = React.use(StarsInViewContext);
   const pageVisible = usePageVisible();
-  const reduce = useShouldReduceMotion();
+  const reduce = useReducedMotion();
   const playing = inView && pageVisible && !reduce;
 
   React.useEffect(() => {
@@ -117,7 +120,7 @@ function StarsBackgroundContent({
   const containerRef = React.useRef<HTMLDivElement>(null);
   React.useImperativeHandle(ref, () => containerRef.current as HTMLDivElement);
   const inView = useInView(containerRef);
-  const reduce = useShouldReduceMotion();
+  const reduce = useReducedMotion();
 
   const offsetX = useMotionValue(1);
   const offsetY = useMotionValue(1);

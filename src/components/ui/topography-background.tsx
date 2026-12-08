@@ -5,20 +5,23 @@ import {
   animate,
   cancelFrame,
   frame,
+  MotionConfig,
   motionValue,
   useInView,
   useMotionValue,
+  useReducedMotion,
   useSpring,
   type MotionValue,
   type SpringOptions,
 } from 'motion/react';
 
-import {
-  ReducedMotionConfig,
-  useShouldReduceMotion,
-} from '@animate-ui/react/utils/motion';
-import { usePageVisible } from '@animate-ui/react/utils/use-page-visible';
+import { usePageVisible } from '@/lib/motion-utils';
 import { cn } from '@/lib/utils';
+
+/** Animate UI's `ReducedMotionConfig` with default ("user") settings. */
+function ReducedMotionConfig({ children }: { children: React.ReactNode }) {
+  return <MotionConfig reducedMotion="user">{children}</MotionConfig>;
+}
 
 const CELL = 10;
 const RELAX = 2;
@@ -522,7 +525,7 @@ function TopographyBackgroundContent({
 
   const inView = useInView(containerRef);
   const pageVisible = usePageVisible();
-  const reduce = useShouldReduceMotion();
+  const reduce = useReducedMotion();
   const playing = inView && pageVisible && !reduce;
 
   const pointerX = useMotionValue(0);
