@@ -3,13 +3,10 @@ import createNextIntlPlugin from 'next-intl/plugin';
 
 const nextConfig: NextConfig = {
   images: {
-    formats: ['image/avif', 'image/webp'],
-    // Keep hero/detail imagery sharp on dense displays while staying lean.
-    qualities: [75, 85],
-    // Source photography maxes out at ~1408px — skip larger renditions
-    // that would only upscale (saves bytes on 2x/4k displays).
-    deviceSizes: [640, 750, 828, 1080, 1200, 1408, 1920],
-    imageSizes: [160, 320, 480, 640]
+    // The committed JPEGs are already web-sized (1408px wide, under 225 KB).
+    // Serve them directly so photography never depends on Vercel's Image
+    // Optimization quota or runtime optimizer, which can return 402s on Hobby.
+    unoptimized: true
   },
   poweredByHeader: false,
   reactStrictMode: true
