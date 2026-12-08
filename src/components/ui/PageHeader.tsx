@@ -18,7 +18,7 @@ export function PageHeader({eyebrow, title, description, image, className}: Prop
   return (
     <section
       className={cn(
-        'relative overflow-hidden border-b border-hairline',
+        'page-masthead relative overflow-hidden border-b border-hairline',
         image ? 'bg-midnight' : 'bg-midnight-soft',
         className
       )}

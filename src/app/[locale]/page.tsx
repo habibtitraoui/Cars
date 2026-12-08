@@ -1,7 +1,7 @@
 import type {Metadata} from 'next';
 import {setRequestLocale} from 'next-intl/server';
 import {getTranslations} from 'next-intl/server';
-import {Hero} from '@/components/home/Hero';
+import {CinematicJourney} from '@/components/home/CinematicJourney';
 import {Marquee} from '@/components/home/Marquee';
 import {FeaturedVehicles} from '@/components/home/FeaturedVehicles';
 import {HorizontalGallery, type GalleryItem} from '@/components/home/HorizontalGallery';
@@ -104,7 +104,7 @@ export default async function HomePage({params}: Props) {
   return (
     <>
       <JsonLd data={jsonLd} />
-      <Hero />
+      <CinematicJourney />
       <Marquee />
       <FeaturedVehicles />
       <HorizontalGallery items={galleryItems} />

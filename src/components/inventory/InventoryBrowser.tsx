@@ -27,9 +27,9 @@ const SORTS: SortKey[] = ['featured', 'priceAsc', 'priceDesc', 'powerDesc', 'new
  * Searchable, filterable, sortable inventory — all state is local and
  * instant; the page itself stays fully server-rendered.
  */
-export function InventoryBrowser({vehicles}: {vehicles: Vehicle[]}) {
+export function InventoryBrowser({vehicles, initialQuery = ''}: {vehicles: Vehicle[]; initialQuery?: string}) {
   const t = useTranslations('Inventory');
-  const [query, setQuery] = useState('');
+  const [query, setQuery] = useState(initialQuery);
   const [category, setCategory] = useState<CategoryFilter>('all');
   const [sort, setSort] = useState<SortKey>('featured');
   const inputRef = useRef<HTMLInputElement>(null);
@@ -88,7 +88,7 @@ export function InventoryBrowser({vehicles}: {vehicles: Vehicle[]}) {
       {/* Toolbar */}
       <div
         data-reveal="up"
-        className="flex flex-col gap-6 border-b border-hairline pb-8"
+        className="inventory-toolbar flex flex-col gap-6 border-b border-hairline pb-8"
       >
         {/* Search */}
         <div className="relative w-full md:max-w-md">

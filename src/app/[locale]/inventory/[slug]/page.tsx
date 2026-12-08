@@ -157,7 +157,7 @@ export default async function VehiclePage({params}: Props) {
   ];
 
   return (
-    <article>
+    <article className="vehicle-detail-page">
       <JsonLd data={jsonLd} />
 
       <div className="shell pt-28 md:pt-36">
@@ -193,7 +193,7 @@ export default async function VehiclePage({params}: Props) {
           </div>
 
           {/* Info panel */}
-          <div className="lg:col-span-5 xl:col-span-4">
+          <div className="vehicle-detail-info lg:col-span-5 xl:col-span-4">
             <div className="lg:sticky lg:top-28">
               <div
                 data-reveal="up"
@@ -273,7 +273,7 @@ export default async function VehiclePage({params}: Props) {
       </div>
 
       {/* Specifications + equipment */}
-      <section className="mt-20 border-t border-hairline bg-midnight-soft section-y" aria-labelledby="specs-title">
+      <section className="vehicle-specs-section mt-20 border-t border-hairline bg-midnight-soft section-y" aria-labelledby="specs-title">
         <div className="shell grid gap-14 lg:grid-cols-12 lg:gap-16">
           <div className="lg:col-span-7">
             <p className="eyebrow" data-reveal="up">
@@ -316,7 +316,7 @@ export default async function VehiclePage({params}: Props) {
             >
               {t('equipment')}
             </h2>
-            <ul className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-1">
+            <ul className="vehicle-features mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-1">
               {vehicle.features.map((feature, index) => (
                 <li
                   key={feature}

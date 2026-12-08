@@ -36,7 +36,7 @@ export function VehicleCard({vehicle, delay = 0, priority = false, className}: P
 
   return (
     <article
-      className={cn('group relative', className)}
+      className={cn('vehicle-card group relative', className)}
       data-reveal="up"
       data-reveal-delay={delay > 0 ? String(delay) : undefined}
     >
@@ -44,7 +44,7 @@ export function VehicleCard({vehicle, delay = 0, priority = false, className}: P
         href={`/inventory/${vehicle.slug}`}
         className="block focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold"
       >
-        <div className="relative aspect-[4/3] overflow-hidden bg-graphite">
+        <div className="vehicle-card-media relative aspect-[4/3] overflow-hidden bg-graphite">
           <Image
             src={vehicle.image}
             alt={alt}
@@ -72,7 +72,7 @@ export function VehicleCard({vehicle, delay = 0, priority = false, className}: P
           </span>
         </div>
 
-        <div className="mt-5 flex items-start justify-between gap-4 border-t border-hairline pt-4 transition-colors duration-500 group-hover:border-gold/40">
+        <div className="vehicle-card-details mt-5 flex items-start justify-between gap-4 border-t border-hairline pt-4 transition-colors duration-500 group-hover:border-gold/40">
           <div className="min-w-0">
             <p className="text-[0.62rem] font-medium tracking-[0.3em] text-gold uppercase">
               {vehicle.marque}
