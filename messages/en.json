@@ -1,0 +1,352 @@
+{
+  "Metadata": {
+    "siteName": "OBSIDIAN",
+    "tagline": "Luxury Automotive House",
+    "home": {
+      "title": "OBSIDIAN — Luxury Automotive Showroom in Algiers",
+      "description": "A private automotive house in Algiers curating the world's most extraordinary motorcars. Explore our collection, book a private viewing or bespoke sourcing."
+    },
+    "inventory": {
+      "title": "The Collection",
+      "description": "Browse every motorcar currently available at OBSIDIAN — grand tourers, sports cars, SUVs, hypercars and electric flagships, inspected and documented."
+    },
+    "about": {
+      "title": "The Maison",
+      "description": "Two decades of obsession. Discover the story, values and milestones of OBSIDIAN, Algiers' private luxury automotive house."
+    },
+    "showroom": {
+      "title": "The Showroom",
+      "description": "Visit the OBSIDIAN salon in Algiers: private viewings, opening hours, directions and the full showroom experience."
+    },
+    "contact": {
+      "title": "Contact",
+      "description": "Talk to the house. Book a private viewing, request bespoke sourcing or ask about any motorcar in our collection."
+    },
+    "vehicle": {
+      "description": "{year} {marque} {model} — {power} hp, 0–100 km/h in {acceleration} s. Available for private viewing at OBSIDIAN, Algiers."
+    }
+  },
+  "Nav": {
+    "home": "Home",
+    "inventory": "Collection",
+    "about": "Maison",
+    "showroom": "Showroom",
+    "contact": "Contact",
+    "menu": "Menu",
+    "close": "Close",
+    "openMenu": "Open navigation menu",
+    "language": "Language",
+    "bookViewing": "Book a viewing",
+    "skipToContent": "Skip to content"
+  },
+  "Preloader": {
+    "tagline": "Luxury Automotive House",
+    "location": "Algiers",
+    "welcome": "Welcome"
+  },
+  "Hero": {
+    "eyebrow": "Algiers · Since 2004",
+    "titleLine1": "Drive the",
+    "titleLine2": "Extraordinary",
+    "subtitle": "A curated house of the world's most extraordinary motorcars — privately presented in the heart of Algiers.",
+    "ctaPrimary": "Explore the collection",
+    "ctaSecondary": "Book a private viewing",
+    "scroll": "Scroll",
+    "featured": "Featured motorcar"
+  },
+  "Marquee": {
+    "text": "Private viewings · Bespoke sourcing · Concours preparation · Worldwide delivery · Private viewings · Bespoke sourcing · Concours preparation · Worldwide delivery"
+  },
+  "Featured": {
+    "eyebrow": "Featured",
+    "title": "Selected motorcars",
+    "description": "Hand-picked for their character, provenance and engineering — each car is presented as it deserves.",
+    "viewAll": "View full collection",
+    "discover": "Discover"
+  },
+  "Gallery": {
+    "eyebrow": "In motion",
+    "title": "A collection without compromise",
+    "hint": "Scroll to explore",
+    "index": "Plate"
+  },
+  "Experience": {
+    "eyebrow": "The house",
+    "title": "More than a showroom",
+    "description": "OBSIDIAN is a private automotive house where acquiring a motorcar feels less like a transaction and more like commissioning a work of art.",
+    "items": {
+      "private": {
+        "title": "Private viewings",
+        "description": "One car, one client, one evening. Our salon opens by appointment for unhurried, personal presentations."
+      },
+      "sourcing": {
+        "title": "Bespoke sourcing",
+        "description": "Cannot find it? Our network across Europe and the Gulf finds the exact specification — including cars never listed publicly."
+      },
+      "delivery": {
+        "title": "Worldwide delivery",
+        "description": "Enclosed transport, customs handling and white-glove handover, anywhere in the world."
+      },
+      "aftercare": {
+        "title": "Aftercare",
+        "description": "Servicing, storage, concours preparation and resale — we stay with you long after the keys change hands."
+      }
+    }
+  },
+  "Stats": {
+    "years": {"value": "20+", "label": "Years of expertise"},
+    "vehicles": {"value": "1,400+", "label": "Motorcars delivered"},
+    "clients": {"value": "98%", "label": "Client satisfaction"},
+    "countries": {"value": "12", "label": "Countries served"}
+  },
+  "Quote": {
+    "text": "A car is the largest sculpture you will ever move through. We simply find the right one for you.",
+    "author": "Karim Belkacem",
+    "role": "Founder, OBSIDIAN"
+  },
+  "CTA": {
+    "eyebrow": "Begin",
+    "title": "Your next motorcar is waiting",
+    "description": "Tell us what you drive today — or what you have always wanted to. We will arrange everything else.",
+    "primary": "Book a private viewing",
+    "secondary": "Contact the house"
+  },
+  "Inventory": {
+    "eyebrow": "The collection",
+    "title": "Available motorcars",
+    "description": "Every car inspected, documented and presented in our Algiers salon.",
+    "searchLabel": "Search the collection",
+    "searchPlaceholder": "Search by marque, model or category…",
+    "filtersLabel": "Filter by category",
+    "filters": {
+      "all": "All",
+      "gt": "Grand tourers",
+      "sports": "Sports cars",
+      "sedan": "Sedans",
+      "suv": "SUVs",
+      "convertible": "Convertibles",
+      "electric": "Electric",
+      "hypercar": "Hypercars"
+    },
+    "sortLabel": "Sort",
+    "sort": {
+      "featured": "Featured",
+      "priceAsc": "Price: low to high",
+      "priceDesc": "Price: high to low",
+      "powerDesc": "Power",
+      "newest": "Newest"
+    },
+    "resultsOne": "{count} motorcar",
+    "resultsOther": "{count} motorcars",
+    "noResults": {
+      "title": "No motorcars match",
+      "description": "Try a different search, or clear the filters to see the full collection.",
+      "clear": "Clear all filters"
+    },
+    "clearSearch": "Clear search"
+  },
+  "Vehicle": {
+    "specs": {
+      "power": "Power",
+      "acceleration": "0–100 km/h",
+      "topSpeed": "Top speed",
+      "engine": "Engine",
+      "transmission": "Transmission",
+      "drivetrain": "Drivetrain",
+      "seats": "Seats",
+      "range": "Range",
+      "battery": "Battery",
+      "year": "Year",
+      "mileage": "Mileage",
+      "exterior": "Exterior",
+      "stock": "Stock ref."
+    },
+    "engine": {
+      "v6": "V6",
+      "v8": "V8",
+      "v12": "V12",
+      "electric": "Electric",
+      "hybrid": "Hybrid"
+    },
+    "transmission": {
+      "automatic": "Automatic",
+      "dualClutch": "Dual-clutch",
+      "singleSpeed": "Single-speed"
+    },
+    "drivetrain": {
+      "rwd": "Rear-wheel drive",
+      "awd": "All-wheel drive",
+      "fwd": "Front-wheel drive"
+    },
+    "features": {
+      "panoramicRoof": "Panoramic glass roof",
+      "premiumAudio": "Premium surround audio",
+      "airSuspension": "Adaptive air suspension",
+      "massageSeats": "Massage front seats",
+      "headsUpDisplay": "Head-up display",
+      "matrixLed": "Matrix LED headlights",
+      "carbonPack": "Carbon exterior package",
+      "carbonCeramicBrakes": "Carbon-ceramic brakes",
+      "ventilatedSeats": "Ventilated seats",
+      "wirelessCharging": "Wireless charging",
+      "raceTelemetry": "Race telemetry system",
+      "rearAxleSteering": "Rear-axle steering",
+      "fourZoneClimate": "Four-zone climate control",
+      "nightVision": "Night vision",
+      "adaptiveCruise": "Adaptive cruise control",
+      "windDeflector": "Wind deflector"
+    },
+    "gallery": "Gallery",
+    "overview": "Overview",
+    "equipment": "Equipment",
+    "specifications": "Specifications",
+    "enquire": "Enquire about this car",
+    "bookViewing": "Book a viewing",
+    "status": {
+      "available": "Available",
+      "reserved": "Reserved",
+      "sold": "Sold"
+    },
+    "backToCollection": "Back to collection",
+    "related": "You may also like",
+    "from": "From",
+    "mileageValue": "{value} km",
+    "breadcrumb": "Collection"
+  },
+  "About": {
+    "eyebrow": "The maison",
+    "title": "Two decades of obsession",
+    "lead": "OBSIDIAN was founded on a simple conviction: that finding the right motorcar should be as considered as building one.",
+    "story": {
+      "title": "Our story",
+      "p1": "In 2004, a small garage on the hills of Algiers held three cars and one obsession — to give every client the car they would remember for the rest of their life. Word travelled slowly, then all at once: collectors from Casablanca to Geneva began calling.",
+      "p2": "Today the house presents more than a hundred motorcars a year, yet the ritual has not changed. Every car is inspected in person, every history is documented, and every handover happens in our salon — never in a hurry, never in a parking lot."
+    },
+    "values": {
+      "title": "What we stand for",
+      "items": {
+        "provenance": {
+          "title": "Provenance",
+          "description": "Every motorcar arrives with a documented history. If we cannot verify it, we do not sell it."
+        },
+        "discretion": {
+          "title": "Discretion",
+          "description": "Private clients deserve private business. Names, prices and garages stay between us."
+        },
+        "passion": {
+          "title": "Passion",
+          "description": "We drive what we sell. Enthusiasm is not a sales technique here — it is the job."
+        },
+        "craft": {
+          "title": "Craft",
+          "description": "From photography to handover, every detail of the presentation is prepared by hand."
+        }
+      }
+    },
+    "timeline": {
+      "title": "Milestones"
+    },
+    "cta": {
+      "title": "Meet the house",
+      "description": "The salon is open six days a week, by appointment.",
+      "primary": "Book a visit",
+      "secondary": "View the collection"
+    }
+  },
+  "Showroom": {
+    "eyebrow": "Visit us",
+    "title": "The salon",
+    "lead": "A quiet room, a polished floor, and the cars under light that flatters them. The OBSIDIAN salon was designed to slow everything down.",
+    "gallery": {
+      "title": "Inside the house",
+      "description": "Four thousand square metres of showroom, workshop and private lounge in the hills of Algiers."
+    },
+    "location": {
+      "eyebrow": "Location",
+      "title": "Find the house",
+      "addressLabel": "Address",
+      "address": "12, Route de Bir Mourad Raïs, Algiers 16000, Algeria",
+      "hoursLabel": "Opening hours",
+      "hours": "Saturday – Thursday · 09:00 – 19:00",
+      "hoursNote": "Closed on Friday",
+      "phoneLabel": "Telephone",
+      "emailLabel": "Email",
+      "directions": "Get directions",
+      "mapNote": "Private parking & enclosed delivery bay"
+    },
+    "experienceTitle": "The OBSIDIAN experience",
+    "services": {
+      "lounge": {
+        "title": "Private lounge",
+        "description": "Espresso, a leather chair and no sales pitch. Take your time."
+      },
+      "workshop": {
+        "title": "In-house workshop",
+        "description": "Inspection, preparation and servicing handled by our own technicians."
+      },
+      "transfer": {
+        "title": "Enclosed transfer",
+        "description": "Your motorcar delivered anywhere in a covered, climate-aware transporter."
+      }
+    }
+  },
+  "Contact": {
+    "eyebrow": "Get in touch",
+    "title": "Talk to the house",
+    "description": "A viewing, a sourcing request, or a single question about a car in the collection — write to us and a member of the house will reply within one business day.",
+    "form": {
+      "name": "Full name",
+      "namePlaceholder": "Your name",
+      "email": "Email",
+      "emailPlaceholder": "you@example.com",
+      "phone": "Phone",
+      "phonePlaceholder": "+213 555 00 00 00",
+      "interest": "I am interested in",
+      "interestOptions": {
+        "viewing": "Booking a private viewing",
+        "sourcing": "Bespoke sourcing",
+        "selling": "Selling my car",
+        "other": "Something else"
+      },
+      "message": "Message",
+      "messagePlaceholder": "Tell us about the motorcar you have in mind…",
+      "submit": "Send message",
+      "sending": "Sending…",
+      "success": {
+        "title": "Message received",
+        "description": "Thank you — a member of the house will reply within one business day.",
+        "reset": "Send another message"
+      },
+      "required": "This field is required",
+      "invalidEmail": "Please enter a valid email address"
+    },
+    "info": {
+      "title": "Direct lines",
+      "visit": "Visit",
+      "call": "Call",
+      "write": "Write",
+      "follow": "Follow"
+    }
+  },
+  "Footer": {
+    "tagline": "A private automotive house in Algiers, curating the world's most extraordinary motorcars since 2004.",
+    "nav": "Navigate",
+    "visit": "Visit",
+    "legal": "Legal",
+    "privacy": "Privacy",
+    "terms": "Terms",
+    "rights": "All rights reserved.",
+    "crafted": "Crafted with obsession in Algiers.",
+    "backToTop": "Back to top"
+  },
+  "NotFound": {
+    "code": "404",
+    "title": "This road ends here",
+    "description": "The page you are looking for has been sold, moved, or never existed.",
+    "back": "Return to the homepage"
+  },
+  "Common": {
+    "viewDetails": "View details",
+    "language": "Language"
+  }
+}

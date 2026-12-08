@@ -1,0 +1,352 @@
+{
+  "Metadata": {
+    "siteName": "OBSIDIAN",
+    "tagline": "Maison automobile de luxe",
+    "home": {
+      "title": "OBSIDIAN — Showroom automobile de luxe à Alger",
+      "description": "Une maison automobile privée à Alger qui réunit les automobiles les plus extraordinaires au monde. Découvrez notre collection, réservez une visite privée ou un sourcing sur mesure."
+    },
+    "inventory": {
+      "title": "La collection",
+      "description": "Parcourez toutes les automobiles actuellement disponibles chez OBSIDIAN — grand tourers, sportives, SUV, hypercars et berlines électriques, inspectées et documentées."
+    },
+    "about": {
+      "title": "La maison",
+      "description": "Vingt ans d'obsession. Découvrez l'histoire, les valeurs et les étapes d'OBSIDIAN, la maison automobile de luxe privée d'Alger."
+    },
+    "showroom": {
+      "title": "Le showroom",
+      "description": "Visitez le salon OBSIDIAN à Alger : visites privées, horaires, itinéraire et expérience complète du showroom."
+    },
+    "contact": {
+      "title": "Contact",
+      "description": "Parlez à la maison. Réservez une visite privée, demandez un sourcing sur mesure ou renseignez-vous sur une automobile de notre collection."
+    },
+    "vehicle": {
+      "description": "{year} {marque} {model} — {power} ch, 0–100 km/h en {acceleration} s. Disponible pour visite privée chez OBSIDIAN, Alger."
+    }
+  },
+  "Nav": {
+    "home": "Accueil",
+    "inventory": "Collection",
+    "about": "La maison",
+    "showroom": "Showroom",
+    "contact": "Contact",
+    "menu": "Menu",
+    "close": "Fermer",
+    "openMenu": "Ouvrir le menu de navigation",
+    "language": "Langue",
+    "bookViewing": "Réserver une visite",
+    "skipToContent": "Aller au contenu"
+  },
+  "Preloader": {
+    "tagline": "Maison automobile de luxe",
+    "location": "Alger",
+    "welcome": "Bienvenue"
+  },
+  "Hero": {
+    "eyebrow": "Alger · Depuis 2004",
+    "titleLine1": "Conduisez",
+    "titleLine2": "l'extraordinaire",
+    "subtitle": "Une maison choisie des automobiles les plus extraordinaires au monde — présentée en privé au cœur d'Alger.",
+    "ctaPrimary": "Explorer la collection",
+    "ctaSecondary": "Réserver une visite privée",
+    "scroll": "Défiler",
+    "featured": "Automobile à la une"
+  },
+  "Marquee": {
+    "text": "Visites privées · Sourcing sur mesure · Préparation concours · Livraison mondiale · Visites privées · Sourcing sur mesure · Préparation concours · Livraison mondiale"
+  },
+  "Featured": {
+    "eyebrow": "À la une",
+    "title": "Automobiles sélectionnées",
+    "description": "Choisis pour leur caractère, leur provenance et leur ingénierie — chaque voiture est présentée comme elle le mérite.",
+    "viewAll": "Voir toute la collection",
+    "discover": "Découvrir"
+  },
+  "Gallery": {
+    "eyebrow": "En mouvement",
+    "title": "Une collection sans compromis",
+    "hint": "Défilez pour explorer",
+    "index": "Planche"
+  },
+  "Experience": {
+    "eyebrow": "La maison",
+    "title": "Plus qu'un showroom",
+    "description": "OBSIDIAN est une maison automobile privée où acquérir une voiture s'apparente moins à une transaction qu'à la commande d'une œuvre d'art.",
+    "items": {
+      "private": {
+        "title": "Visites privées",
+        "description": "Une voiture, un client, une soirée. Notre salon s'ouvre sur rendez-vous pour des présentations personnelles, sans hâte."
+      },
+      "sourcing": {
+        "title": "Sourcing sur mesure",
+        "description": "Vous ne le trouvez pas ? Notre réseau en Europe et dans le Golfe trouve la configuration exacte — y compris des voitures jamais publiées."
+      },
+      "delivery": {
+        "title": "Livraison mondiale",
+        "description": "Transport fermé, dédouanement et remise clés en gants blancs, partout dans le monde."
+      },
+      "aftercare": {
+        "title": "Suivi & entretien",
+        "description": "Entretien, stockage, préparation concours et revente — nous vous accompagnons bien après la remise des clés."
+      }
+    }
+  },
+  "Stats": {
+    "years": {"value": "20+", "label": "Années d'expertise"},
+    "vehicles": {"value": "1 400+", "label": "Voitures livrées"},
+    "clients": {"value": "98 %", "label": "Clients satisfaits"},
+    "countries": {"value": "12", "label": "Pays desservis"}
+  },
+  "Quote": {
+    "text": "Une voiture est la plus grande sculpture à travers laquelle vous passerez. Nous trouvons simplement la bonne pour vous.",
+    "author": "Karim Belkacem",
+    "role": "Fondateur, OBSIDIAN"
+  },
+  "CTA": {
+    "eyebrow": "Commencer",
+    "title": "Votre prochaine voiture vous attend",
+    "description": "Dites-nous ce que vous conduisez aujourd'hui — ou ce que vous avez toujours voulu conduire. Nous arrangeons le reste.",
+    "primary": "Réserver une visite privée",
+    "secondary": "Contacter la maison"
+  },
+  "Inventory": {
+    "eyebrow": "La collection",
+    "title": "Voitures disponibles",
+    "description": "Chaque voiture est inspectée, documentée et présentée dans notre salon d'Alger.",
+    "searchLabel": "Rechercher dans la collection",
+    "searchPlaceholder": "Rechercher par marque, modèle ou catégorie…",
+    "filtersLabel": "Filtrer par catégorie",
+    "filters": {
+      "all": "Toutes",
+      "gt": "Grand tourers",
+      "sports": "Sportives",
+      "sedan": "Berlines",
+      "suv": "SUV",
+      "convertible": "Cabriolets",
+      "electric": "Électriques",
+      "hypercar": "Hypercars"
+    },
+    "sortLabel": "Trier",
+    "sort": {
+      "featured": "À la une",
+      "priceAsc": "Prix : croissant",
+      "priceDesc": "Prix : décroissant",
+      "powerDesc": "Puissance",
+      "newest": "Plus récentes"
+    },
+    "resultsOne": "{count} voiture",
+    "resultsOther": "{count} voitures",
+    "noResults": {
+      "title": "Aucune voiture ne correspond",
+      "description": "Essayez une autre recherche, ou effacez les filtres pour voir toute la collection.",
+      "clear": "Effacer tous les filtres"
+    },
+    "clearSearch": "Effacer la recherche"
+  },
+  "Vehicle": {
+    "specs": {
+      "power": "Puissance",
+      "acceleration": "0–100 km/h",
+      "topSpeed": "Vitesse max",
+      "engine": "Moteur",
+      "transmission": "Boîte",
+      "drivetrain": "Transmission",
+      "seats": "Places",
+      "range": "Autonomie",
+      "battery": "Batterie",
+      "year": "Année",
+      "mileage": "Kilométrage",
+      "exterior": "Extérieur",
+      "stock": "Réf. stock"
+    },
+    "engine": {
+      "v6": "V6",
+      "v8": "V8",
+      "v12": "V12",
+      "electric": "Électrique",
+      "hybrid": "Hybride"
+    },
+    "transmission": {
+      "automatic": "Automatique",
+      "dualClutch": "Double embrayage",
+      "singleSpeed": "Single-speed"
+    },
+    "drivetrain": {
+      "rwd": "Propulsion",
+      "awd": "Transmission intégrale",
+      "fwd": "Traction"
+    },
+    "features": {
+      "panoramicRoof": "Toit en verre panoramique",
+      "premiumAudio": "Audio surround premium",
+      "airSuspension": "Suspension pneumatique adaptative",
+      "massageSeats": "Sièges avant massants",
+      "headsUpDisplay": "Affichage tête haute",
+      "matrixLed": "Phares matrix LED",
+      "carbonPack": "Pack carbone extérieur",
+      "carbonCeramicBrakes": "Freins carbone-céramique",
+      "ventilatedSeats": "Sièges ventilés",
+      "wirelessCharging": "Charge sans fil",
+      "raceTelemetry": "Système de télémétrie piste",
+      "rearAxleSteering": "Direction des roues arrière",
+      "fourZoneClimate": "Climatisation4 zones",
+      "nightVision": "Vision nocturne",
+      "adaptiveCruise": "Régulateur de vitesse adaptatif",
+      "windDeflector": "Déflecteur de vent"
+    },
+    "gallery": "Galerie",
+    "overview": "Présentation",
+    "equipment": "Équipement",
+    "specifications": "Caractéristiques",
+    "enquire": "Se renseigner sur cette voiture",
+    "bookViewing": "Réserver une visite",
+    "status": {
+      "available": "Disponible",
+      "reserved": "Réservée",
+      "sold": "Vendue"
+    },
+    "backToCollection": "Retour à la collection",
+    "related": "Vous aimerez aussi",
+    "from": "À partir de",
+    "mileageValue": "{value} km",
+    "breadcrumb": "Collection"
+  },
+  "About": {
+    "eyebrow": "La maison",
+    "title": "Vingt ans d'obsession",
+    "lead": "OBSIDIAN est née d'une conviction simple : trouver la bonne voiture devrait être aussi réfléchi que la construire.",
+    "story": {
+      "title": "Notre histoire",
+      "p1": "En 2004, un petit garage sur les collines d'Alger abritait trois voitures et une obsession — offrir à chaque client la voiture dont il se souviendrait toute sa vie. La nouvelle voyagea lentement, puis d'un coup : des collectionneurs de Casablanca à Genève se mirent à appeler.",
+      "p2": "Aujourd'hui la maison présente plus d'une centaine de voitures par an, mais le rituel n'a pas changé. Chaque voiture est inspectée en personne, chaque historique est documenté, et chaque remise se fait dans notre salon — jamais pressée, jamais sur un parking."
+    },
+    "values": {
+      "title": "Nos principes",
+      "items": {
+        "provenance": {
+          "title": "Provenance",
+          "description": "Chaque voiture arrive avec un historique documenté. Si nous ne pouvons pas le vérifier, nous ne la vendons pas."
+        },
+        "discretion": {
+          "title": "Discrétion",
+          "description": "Les clients privés méritent des affaires privées. Noms, prix et garages restent entre nous."
+        },
+        "passion": {
+          "title": "Passion",
+          "description": "Nous conduisons ce que nous vendons. L'enthousiasme n'est pas une technique de vente ici — c'est le métier."
+        },
+        "craft": {
+          "title": "Savoir-faire",
+          "description": "De la prise de vue à la remise des clés, chaque détail de la présentation est préparé à la main."
+        }
+      }
+    },
+    "timeline": {
+      "title": "Étapes"
+    },
+    "cta": {
+      "title": "Rencontrez la maison",
+      "description": "Le salon est ouvert six jours par semaine, sur rendez-vous.",
+      "primary": "Réserver une visite",
+      "secondary": "Voir la collection"
+    }
+  },
+  "Showroom": {
+    "eyebrow": "Venez nous voir",
+    "title": "Le salon",
+    "lead": "Une salle calme, un sol poli, et les voitures sous une lumière qui leur rend justice. Le salon OBSIDIAN a été pensé pour tout ralentir.",
+    "gallery": {
+      "title": "Dans la maison",
+      "description": "Quatre mille mètres carrés de showroom, d'atelier et de salon privé sur les collines d'Alger."
+    },
+    "location": {
+      "eyebrow": "Localisation",
+      "title": "Trouver la maison",
+      "addressLabel": "Adresse",
+      "address": "12, route de Bir Mourad Raïs, Alger 16000, Algérie",
+      "hoursLabel": "Horaires",
+      "hours": "Samedi – jeudi · 09h00 – 19h00",
+      "hoursNote": "Fermé le vendredi",
+      "phoneLabel": "Téléphone",
+      "emailLabel": "E-mail",
+      "directions": "Itinéraire",
+      "mapNote": "Parking privé & baie de livraison fermée"
+    },
+    "experienceTitle": "L'expérience OBSIDIAN",
+    "services": {
+      "lounge": {
+        "title": "Salon privé",
+        "description": "Un espresso, un fauteuil en cuir et aucun argument de vente. Prenez votre temps."
+      },
+      "workshop": {
+        "title": "Atelier intégré",
+        "description": "Inspection, préparation et entretien assurés par nos propres techniciens."
+      },
+      "transfer": {
+        "title": "Transfert fermé",
+        "description": "Votre voiture livrée partout dans un transporteur fermé et protégé."
+      }
+    }
+  },
+  "Contact": {
+    "eyebrow": "Contact",
+    "title": "Parlez à la maison",
+    "description": "Une visite, une demande de sourcing, ou une simple question sur une voiture de la collection — écrivez-nous, un membre de la maison répond sous un jour ouvré.",
+    "form": {
+      "name": "Nom complet",
+      "namePlaceholder": "Votre nom",
+      "email": "E-mail",
+      "emailPlaceholder": "vous@exemple.com",
+      "phone": "Téléphone",
+      "phonePlaceholder": "+213 555 00 00 00",
+      "interest": "Je suis intéressé par",
+      "interestOptions": {
+        "viewing": "Réserver une visite privée",
+        "sourcing": "Sourcing sur mesure",
+        "selling": "Vendre ma voiture",
+        "other": "Autre chose"
+      },
+      "message": "Message",
+      "messagePlaceholder": "Parlez-nous de la voiture que vous imaginez…",
+      "submit": "Envoyer le message",
+      "sending": "Envoi…",
+      "success": {
+        "title": "Message reçu",
+        "description": "Merci — un membre de la maison vous répondra sous un jour ouvré.",
+        "reset": "Envoyer un autre message"
+      },
+      "required": "Ce champ est requis",
+      "invalidEmail": "Veuillez saisir une adresse e-mail valide"
+    },
+    "info": {
+      "title": "Contacts directs",
+      "visit": "Visiter",
+      "call": "Appeler",
+      "write": "Écrire",
+      "follow": "Suivre"
+    }
+  },
+  "Footer": {
+    "tagline": "Une maison automobile privée à Alger, qui réunit les automobiles les plus extraordinaires au monde depuis 2004.",
+    "nav": "Navigation",
+    "visit": "Visite",
+    "legal": "Mentions légales",
+    "privacy": "Confidentialité",
+    "terms": "Conditions",
+    "rights": "Tous droits réservés.",
+    "crafted": "Conçu avec obsession à Alger.",
+    "backToTop": "Retour en haut"
+  },
+  "NotFound": {
+    "code": "404",
+    "title": "Cette route s'arrête ici",
+    "description": "La page que vous cherchez a été vendue, déplacée ou n'a jamais existé.",
+    "back": "Retour à l'accueil"
+  },
+  "Common": {
+    "viewDetails": "Voir les détails",
+    "language": "Langue"
+  }
+}

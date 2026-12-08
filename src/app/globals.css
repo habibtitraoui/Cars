@@ -1,0 +1,289 @@
+@import 'tailwindcss';
+
+/* ============================================================================
+   OBSIDIAN — design tokens
+   Midnight black · graphite · champagne gold · ivory
+   ========================================================================== */
+
+@theme {
+  /* --- palette --- */
+  --color-midnight: #08090b;
+  --color-midnight-soft: #0b0c0f;
+  --color-graphite: #181a1f;
+  --color-graphite-soft: #202329;
+  --color-hairline: #2b2e35;
+  --color-gold: #c6a36b;
+  --color-gold-light: #d8bc90;
+  --color-gold-deep: #9c7f4e;
+  --color-ivory: #f4f3ef;
+  --color-ivory-dim: #a6a5a0;
+  --color-ivory-faint: #6e6e6a;
+
+  /* --- typography --- */
+  --font-display: 'Archivo Variable', 'IBM Plex Sans Arabic', ui-sans-serif,
+    system-ui, sans-serif;
+  --font-body: 'Inter Variable', 'IBM Plex Sans Arabic', ui-sans-serif,
+    system-ui, sans-serif;
+  --font-editorial: 'Cormorant Garamond Variable', 'Times New Roman', Georgia,
+    serif;
+
+  /* --- motion --- */
+  --ease-luxe: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-cinema: cubic-bezier(0.65, 0, 0.35, 1);
+
+  /* --- layout --- */
+  --spacing-gutter: clamp(1.25rem, 4vw, 4rem);
+  --container-section: 90rem;
+}
+
+/* ============================================================================
+   Base
+   ========================================================================== */
+
+@layer base {
+  html {
+    background-color: var(--color-midnight);
+    color: var(--color-ivory);
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    scroll-behavior: auto; /* Lenis owns scrolling */
+    /* Prevent iOS text inflation while allowing fluid type below */
+    text-size-adjust: 100%;
+  }
+
+  body {
+    min-height: 100dvh;
+    overflow-x: clip;
+    font-feature-settings: 'ss01' on, 'cv05' on;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5 {
+    font-family: var(--font-display);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  ::selection {
+    background: var(--color-gold);
+    color: var(--color-midnight);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-gold);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+
+  /* Premium thin scrollbar */
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: var(--color-midnight);
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--color-hairline);
+    border: 3px solid var(--color-midnight);
+    border-radius: 999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--color-gold-deep);
+  }
+}
+
+/* ============================================================================
+   Components & utilities
+   ========================================================================== */
+
+@layer components {
+  /* Horizontal container shared by every section */
+  .shell {
+    width: 100%;
+    margin-inline: auto;
+    max-width: var(--container-section);
+    padding-inline: var(--spacing-gutter);
+  }
+
+  /* Uppercase gold eyebrow above section titles */
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-family: var(--font-body);
+    font-size: 0.6875rem;
+    font-weight: 500;
+    letter-spacing: 0.32em;
+    text-transform: uppercase;
+    color: var(--color-gold);
+  }
+
+  .eyebrow::before {
+    content: '';
+    width: 2rem;
+    height: 1px;
+    background: currentColor;
+    opacity: 0.7;
+  }
+
+  /* Vertical rhythm for page sections */
+  .section-y {
+    padding-block: clamp(4.5rem, 11vh, 8.5rem);
+  }
+
+  /* Animated underline for text links */
+  .link-underline {
+    background-image: linear-gradient(currentColor, currentColor);
+    background-size: 0% 1px;
+    background-repeat: no-repeat;
+    background-position: 0 100%;
+    transition: background-size 0.5s var(--ease-luxe);
+  }
+  .link-underline:hover,
+  .link-underline:focus-visible {
+    background-size: 100% 1px;
+  }
+
+  /* Horizontal rule in champagne gold */
+  .hairline {
+    border: 0;
+    height: 1px;
+    background: linear-gradient(
+      to inline-start,
+      transparent,
+      var(--color-hairline) 15%,
+      var(--color-hairline) 85%,
+      transparent
+    );
+  }
+}
+
+/* ============================================================================
+   Reveal initial states (GSAP drives the animation)
+   ========================================================================== */
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Only hide reveals once JS is confirmed alive — set by an inline script
+     in the root layout before first paint, so no-JS users still see content. */
+  .js [data-reveal] {
+    opacity: 0;
+    will-change: transform, opacity;
+  }
+}
+
+/* ============================================================================
+   Keyframes — hero scroll cue, marquee strip
+   ========================================================================== */
+
+@keyframes scroll-cue {
+  0% {
+    transform: translateY(-110%);
+  }
+  100% {
+    transform: translateY(220%);
+  }
+}
+
+.animate-scroll-cue {
+  animation: scroll-cue 1.9s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+}
+
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.marquee-track {
+  animation: marquee 46s linear infinite;
+  will-change: transform;
+}
+
+.marquee-track:hover {
+  animation-play-state: paused;
+}
+
+/* ============================================================================
+   Arabic typography — letter-spacing damages connected script forms,
+   so it is neutralised for headings and uppercase UI text in `ar` only.
+   Brand wordmarks carry an explicit `dir="ltr"` and stay untouched.
+   ========================================================================== */
+
+html[lang='ar'] :where(h1, h2, h3, h4, h5, [class*='uppercase']) {
+  letter-spacing: normal;
+}
+
+html[lang='ar'] .eyebrow {
+  letter-spacing: 0.1em;
+}
+
+html[lang='ar'] .eyebrow::before {
+  width: 1.5rem;
+}
+
+/* ============================================================================
+   Film grain — subtle cinematic texture
+   ========================================================================== */
+
+.film-grain {
+  position: fixed;
+  inset: -50%;
+  width: 200%;
+  height: 200%;
+  pointer-events: none;
+  z-index: 120;
+  opacity: 0.04;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.72' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation: grain-shift 8s steps(10) infinite;
+}
+
+@keyframes grain-shift {
+  0%,
+  100% {
+    transform: translate(0, 0);
+  }
+  20% {
+    transform: translate(-3%, 2%);
+  }
+  40% {
+    transform: translate(2%, -3%);
+  }
+  60% {
+    transform: translate(-2%, -2%);
+  }
+  80% {
+    transform: translate(3%, 3%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .film-grain {
+    animation: none;
+  }
+}
+
+/* ============================================================================
+   Reduced motion — blanket CSS safety net
+   (GSAP timelines are also gated in JS via matchMedia)
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
