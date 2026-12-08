@@ -1,10 +1,12 @@
+import {clsx, type ClassValue} from 'clsx';
+import {twMerge} from 'tailwind-merge';
+
 /**
- * Join class names, dropping falsy values — a dependency-free `cn()`.
+ * Join class names — clsx for conditionals, tailwind-merge so registry
+ * components and OBSIDIAN utilities resolve conflicts in class order.
  */
-export function cn(
-  ...classes: Array<string | false | null | undefined>
-): string {
-  return classes.filter(Boolean).join(' ');
+export function cn(...inputs: ClassValue[]): string {
+  return twMerge(clsx(inputs));
 }
 
 /**

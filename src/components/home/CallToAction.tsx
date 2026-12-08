@@ -1,10 +1,12 @@
 import Image from 'next/image';
 import {getTranslations} from 'next-intl/server';
 import {Button} from '@/components/ui/Button';
+import {TextMorph} from '@/components/ui/text-morph';
 
 /** Full-bleed closing banner with the showroom exterior at night. */
 export async function CallToAction() {
   const t = await getTranslations('CTA');
+  const rotor = t.raw('rotor') as string[];
 
   return (
     <section
@@ -42,6 +44,25 @@ export async function CallToAction() {
         >
           {t('description')}
         </p>
+
+        {/* Forge UI — rotating value props between champagne rules */}
+        <div
+          aria-hidden="true"
+          data-reveal="up"
+          data-reveal-delay="0.2"
+          className="mt-8 flex w-full max-w-2xl items-center justify-center gap-4 sm:gap-6"
+        >
+          <span className="h-px w-8 shrink-0 bg-gold/50 sm:w-14" />
+          <span className="flex min-w-[13rem] justify-center sm:min-w-[21rem]">
+            <TextMorph
+              words={rotor}
+              interval={2900}
+              className="justify-center text-[0.7rem] font-medium tracking-[0.26em] text-gold uppercase sm:text-[0.75rem]"
+            />
+          </span>
+          <span className="h-px w-8 shrink-0 bg-gold/50 sm:w-14" />
+        </div>
+
         <div
           data-reveal="up"
           data-reveal-delay="0.24"

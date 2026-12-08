@@ -34,6 +34,28 @@
   /* --- layout --- */
   --spacing-gutter: clamp(1.25rem, 4vw, 4rem);
   --container-section: 90rem;
+
+  /* --- shadcn-compatible tokens (Vengeance / Animate / Forge registry
+         components style themselves with these utility names) --- */
+  --color-background: #0b0d10;
+  --color-foreground: #f4f3ef;
+  --color-card: #171b20;
+  --color-card-foreground: #f4f3ef;
+  --color-popover: #171b20;
+  --color-popover-foreground: #f4f3ef;
+  --color-primary: #d4a84f;
+  --color-primary-foreground: #0b0d10;
+  --color-secondary: #20252b;
+  --color-secondary-foreground: #f4f3ef;
+  --color-muted: #171b20;
+  --color-muted-foreground: #a6a5a0;
+  --color-accent: #20252b;
+  --color-accent-foreground: #f4f3ef;
+  --color-destructive: #b3402f;
+  --color-destructive-foreground: #f4f3ef;
+  --color-border: #2a3037;
+  --color-input: #2a3037;
+  --color-ring: #d4a84f;
 }
 
 /* ============================================================================
@@ -168,6 +190,15 @@
       transparent
     );
   }
+}
+
+/* ============================================================================
+   Registry component tuning — Animate UI topography canvas sits at a whisper
+   behind inventory content; Vengeance border-beam inherits sharp corners.
+   ========================================================================== */
+
+.topo-layer > canvas {
+  opacity: 0.22;
 }
 
 /* ============================================================================

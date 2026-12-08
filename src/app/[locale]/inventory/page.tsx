@@ -2,6 +2,7 @@ import type {Metadata} from 'next';
 import {getTranslations, setRequestLocale} from 'next-intl/server';
 import {PageHeader} from '@/components/ui/PageHeader';
 import {InventoryBrowser} from '@/components/inventory/InventoryBrowser';
+import {TopographyBackground} from '@/components/ui/topography-background';
 import {vehicles} from '@/data/vehicles';
 
 type Props = {
@@ -37,9 +38,18 @@ export default async function InventoryPage({params, searchParams}: Props) {
         image="/images/showroom-interior.jpg"
         className="collection-masthead"
       />
-      <div className="pt-10 md:pt-14">
-        <InventoryBrowser vehicles={vehicles} initialQuery={search} />
-      </div>
+      {/* Animate UI — interactive topographic contours under the browser;
+          the canvas is faded via .topo-layer and never blocks pointer input. */}
+      <TopographyBackground
+        className="topo-layer"
+        lineColor="#d4a84f"
+        levels={14}
+        speed={0.7}
+      >
+        <div className="relative z-10 pt-10 md:pt-14">
+          <InventoryBrowser vehicles={vehicles} initialQuery={search} />
+        </div>
+      </TopographyBackground>
     </>
   );
 }

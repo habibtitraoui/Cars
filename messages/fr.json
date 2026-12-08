@@ -148,6 +148,7 @@
     "eyebrow": "Commencer",
     "title": "Votre prochaine voiture vous attend",
     "description": "Dites-nous ce que vous conduisez aujourd'hui — ou ce que vous avez toujours voulu conduire. Nous arrangeons le reste.",
+    "rotor": ["Visites privées", "Livraison mondiale", "Sourcing sur mesure"],
     "primary": "Réserver une visite privée",
     "secondary": "Contacter la maison"
   },

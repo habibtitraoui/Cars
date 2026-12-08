@@ -7,6 +7,7 @@ import type {Vehicle} from '@/data/types';
 import {formatPrice} from '@/lib/utils';
 import {cn} from '@/lib/utils';
 import type {Locale} from '@/i18n/routing';
+import {BorderBeam} from '@/components/ui/border-beam';
 
 const STATUS_STYLES: Record<Vehicle['status'], string> = {
   available: 'border-gold/60 text-gold',
@@ -24,7 +25,8 @@ type Props = {
 
 /**
  * Vehicle card — shared by the featured grid, inventory results and
- * related-vehicle rails. Entrance handled globally via `data-reveal`.
+ * related-vehicle rails. Entrance handled globally via `data-reveal`;
+ * a Vengeance UI champagne beam traces the card on hover.
  */
 export function VehicleCard({vehicle, delay = 0, priority = false, className}: Props) {
   const t = useTranslations('Vehicle');
@@ -111,6 +113,20 @@ export function VehicleCard({vehicle, delay = 0, priority = false, className}: P
           </div>
         </div>
       </Link>
+
+      {/* Vengeance UI — beam that traces the card outline on hover */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-500 group-hover:opacity-100"
+      >
+        <BorderBeam
+          colorFrom="#d4a84f"
+          colorTo="#e2bd6e"
+          duration={7}
+          borderWidth={1}
+          size={40}
+        />
+      </div>
     </article>
   );
 }

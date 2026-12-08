@@ -1,9 +1,24 @@
 import Image from 'next/image';
 import {getTranslations} from 'next-intl/server';
 import {SectionHeading} from '@/components/ui/SectionHeading';
+import StatsCounter from '@/components/ui/stats-counter';
+import {BorderBeam} from '@/components/ui/border-beam';
 
 const ITEM_KEYS = ['private', 'sourcing', 'delivery', 'aftercare'] as const;
 const STAT_KEYS = ['years', 'vehicles', 'clients', 'countries'] as const;
+
+/** Split a translated stat like "1,400+" / "+20" / "98 %" into
+ *  a numeric value plus the affixes around it. */
+function parseStat(raw: string): {value: number; prefix: string; suffix: string} {
+  const match = raw.match(/^(\D*?)([\d\u00A0\u202F.,\s]+?)(\D*)$/);
+  if (!match) return {value: Number.NaN, prefix: '', suffix: ''};
+  const digits = match[2].replace(/[^\d]/g, '');
+  return {
+    value: Number(digits),
+    prefix: match[1],
+    suffix: match[3]
+  };
+}
 
 /** The house experience: service pillars, showroom image and key numbers. */
 export async function ExperienceSection() {
@@ -70,24 +85,40 @@ export async function ExperienceSection() {
               aria-hidden="true"
               className="absolute inset-0 bg-gradient-to-t from-midnight/60 to-transparent"
             />
+            {/* Vengeance UI — champagne beam orbiting the salon photograph */}
+            <BorderBeam
+              colorFrom="#d4a84f"
+              colorTo="#e2bd6e"
+              duration={12}
+              borderWidth={1}
+              size={90}
+            />
           </div>
 
           <dl className="grid grid-cols-2 gap-x-8 gap-y-10">
-            {STAT_KEYS.map((key, index) => (
-              <div
-                key={key}
-                data-reveal="up"
-                data-reveal-delay={String(index * 0.08)}
-                className="border-t border-hairline pt-5"
-              >
-                <dd className="font-display text-[clamp(2rem,4vw,3rem)] leading-none font-semibold text-gold">
-                  {tStats(`${key}.value`)}
-                </dd>
-                <dt className="mt-3 text-[0.68rem] tracking-[0.2em] text-ivory-faint uppercase">
-                  {tStats(`${key}.label`)}
-                </dt>
-              </div>
-            ))}
+            {STAT_KEYS.map((key, index) => {
+              const raw = tStats(`${key}.value`);
+              const {value, prefix, suffix} = parseStat(raw);
+              return (
+                <div
+                  key={key}
+                  data-reveal="up"
+                  data-reveal-delay={String(index * 0.08)}
+                  className="border-t border-hairline pt-5"
+                >
+                  <dd className="font-display text-[clamp(2rem,4vw,3rem)] leading-none font-semibold text-gold">
+                    {Number.isFinite(value) ? (
+                      <StatsCounter value={value} prefix={prefix} suffix={suffix} />
+                    ) : (
+                      raw
+                    )}
+                  </dd>
+                  <dt className="mt-3 text-[0.68rem] tracking-[0.2em] text-ivory-faint uppercase">
+                    {tStats(`${key}.label`)}
+                  </dt>
+                </div>
+              );
+            })}
           </dl>
         </div>
       </div>
