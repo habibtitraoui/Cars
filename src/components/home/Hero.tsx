@@ -126,7 +126,7 @@ export function Hero() {
           {t('eyebrow')}
         </p>
 
-        <h1 className="mt-6 text-[clamp(3rem,10vw,9rem)] leading-[0.94] font-semibold uppercase">
+        <h1 className="mt-6 text-[clamp(1.9rem,8.5vw,9rem)] leading-[0.94] font-semibold uppercase">
           <span className="block overflow-hidden pb-[0.08em]">
             <span data-hero-line className="block will-change-transform">
               {t('titleLine1')}
