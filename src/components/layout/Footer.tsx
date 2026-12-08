@@ -50,7 +50,7 @@ export async function Footer() {
   const tShowroom = await getTranslations('Showroom');
 
   return (
-    <footer className="border-t border-hairline bg-midnight-soft">
+    <footer className="site-footer border-t border-hairline bg-midnight-soft">
       <div className="shell grid gap-12 py-16 md:grid-cols-12 md:py-20">
         {/* Brand */}
         <div className="md:col-span-5">

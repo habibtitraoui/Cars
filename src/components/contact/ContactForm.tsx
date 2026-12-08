@@ -128,7 +128,7 @@ export function ContactForm() {
     <form
       onSubmit={handleSubmit}
       noValidate
-      className="border border-hairline bg-graphite/30 p-6 md:p-10"
+      className="contact-form-panel border border-hairline bg-graphite/30 p-6 md:p-10"
       data-reveal="up"
     >
       <div className="grid gap-6 sm:grid-cols-2">

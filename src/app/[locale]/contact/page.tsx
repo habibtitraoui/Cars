@@ -59,6 +59,8 @@ export default async function ContactPage({params}: Props) {
         eyebrow={t('eyebrow')}
         title={t('title')}
         description={t('description')}
+        image="/images/showroom-exterior.jpg"
+        className="contact-masthead"
       />
 
       <section className="shell section-y" aria-label={t('title')}>

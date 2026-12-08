@@ -10,6 +10,7 @@ import {Footer} from '@/components/layout/Footer';
 
 // Typography — bundled via npm (no external font CDN at runtime)
 import '@fontsource-variable/archivo';
+import '@fontsource-variable/archivo/wdth.css';
 import '@fontsource-variable/inter';
 import '@fontsource-variable/cormorant-garamond';
 import '@fontsource/ibm-plex-sans-arabic/300.css';
@@ -79,7 +80,7 @@ export default async function LocaleLayout({children, params}: Props) {
   const t = await getTranslations('Nav');
 
   return (
-    <html lang={locale} dir={dir}>
+    <html lang={locale} dir={dir} suppressHydrationWarning>
       <body className="bg-midnight text-ivory antialiased">
         {/* Marks JS as alive so reveal elements may hide pre-animation.
             Runs during parse — before first paint — to avoid any flash. */}

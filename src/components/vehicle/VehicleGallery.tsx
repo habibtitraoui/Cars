@@ -22,8 +22,8 @@ export function VehicleGallery({gallery, alt}: Props) {
   const active = gallery[index] ?? gallery[0];
 
   return (
-    <div data-reveal="up">
-      <div className="relative aspect-[16/11] overflow-hidden bg-graphite">
+    <div data-reveal="up" className="vehicle-gallery">
+      <div className="vehicle-gallery-stage relative aspect-[16/11] overflow-hidden bg-graphite">
         <Image
           src={active}
           alt={`${alt} — ${t('gallery')} ${index + 1}/${gallery.length}`}

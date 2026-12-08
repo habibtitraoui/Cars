@@ -2,11 +2,10 @@
 
 import {useLocale, useTranslations} from 'next-intl';
 import {AnimatePresence, motion} from 'framer-motion';
-import {Link, usePathname} from '@/i18n/navigation';
+import {usePathname, Link} from '@/i18n/navigation';
 import {routing} from '@/i18n/routing';
-import {Button} from '@/components/ui/Button';
-import {cn} from '@/lib/utils';
 import {useEffect, useRef, useState} from 'react';
+import {cn} from '@/lib/utils';
 
 const NAV_ITEMS = [
   {key: 'home', href: '/'},
@@ -15,281 +14,166 @@ const NAV_ITEMS = [
   {key: 'showroom', href: '/showroom'},
   {key: 'contact', href: '/contact'}
 ] as const;
-
 const EASE = [0.16, 1, 0.3, 1] as const;
 
-/**
- * Fixed navigation: transparent over the hero, solid once scrolled,
- * auto-hides on scroll-down / reveals on scroll-up, full-screen
- * animated menu on mobile, and locale switching that preserves the
- * current page (including its query string).
- */
+/** Cinematic, transparent navigation with localized routing and search. */
 export function Header() {
   const t = useTranslations('Nav');
-  const pathname = usePathname();
   const locale = useLocale();
-  const [scrolled, setScrolled] = useState(false);
-  const [hidden, setHidden] = useState(false);
+  const pathname = usePathname();
   const [menuOpen, setMenuOpen] = useState(false);
-  const menuOpenRef = useRef(false);
-  const burgerRef = useRef<HTMLButtonElement>(null);
+  const [searchOpen, setSearchOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  const searchRef = useRef<HTMLInputElement>(null);
+  const menuButtonRef = useRef<HTMLButtonElement>(null);
+  const menuDialogRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    menuOpenRef.current = menuOpen;
-  }, [menuOpen]);
-
-  /* Scroll state ------------------------------------------------------ */
-  useEffect(() => {
-    let lastY = window.scrollY;
-    const onScroll = () => {
-      const y = window.scrollY;
-      setScrolled(y > 24);
-      if (!menuOpenRef.current) {
-        if (y > lastY && y > 160) {
-          setHidden(true);
-        } else if (y < lastY - 4 || y < 160) {
-          setHidden(false);
-        }
-      }
-      lastY = y;
-    };
-    window.addEventListener('scroll', onScroll, {passive: true});
-    onScroll();
-    return () => window.removeEventListener('scroll', onScroll);
+    const update = () => setScrolled(window.scrollY > 24);
+    update();
+    window.addEventListener('scroll', update, {passive: true});
+    return () => window.removeEventListener('scroll', update);
   }, []);
 
-  /* Mobile menu: lock scroll, Escape/back closes, focus handling ----- */
+  useEffect(() => {
+    if (searchOpen) searchRef.current?.focus();
+  }, [searchOpen]);
+
   useEffect(() => {
     if (!menuOpen) return;
-
-    const previousOverflow = document.documentElement.style.overflow;
+    const before = document.documentElement.style.overflow;
     document.documentElement.style.overflow = 'hidden';
-
-    const onKeyDown = (event: KeyboardEvent) => {
+    const focusable = () => Array.from(
+      menuDialogRef.current?.querySelectorAll<HTMLElement>('a[href], button:not([disabled])') ?? []
+    );
+    focusable()[0]?.focus();
+    const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape') {
         setMenuOpen(false);
-        burgerRef.current?.focus();
+        menuButtonRef.current?.focus();
+        return;
+      }
+      if (event.key !== 'Tab') return;
+      const items = focusable();
+      if (!items.length) return;
+      const first = items[0];
+      const last = items[items.length - 1];
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
       }
     };
-    const onPopState = () => setMenuOpen(false);
-
-    window.addEventListener('keydown', onKeyDown);
-    window.addEventListener('popstate', onPopState);
-
+    window.addEventListener('keydown', handleKeyDown);
     return () => {
-      document.documentElement.style.overflow = previousOverflow;
-      window.removeEventListener('keydown', onKeyDown);
-      window.removeEventListener('popstate', onPopState);
+      document.documentElement.style.overflow = before;
+      window.removeEventListener('keydown', handleKeyDown);
     };
   }, [menuOpen]);
 
-  const isActive = (href: string) =>
-    href === '/' ? pathname === '/' : pathname.startsWith(href);
+  const isActive = (href: string) => href === '/' ? pathname === '/' : pathname.startsWith(href);
 
   return (
     <>
-      <header
-        className={cn(
-          'fixed inset-x-0 top-0 z-[60]',
-          'transition-[transform,background-color,border-color] duration-500 ease-luxe',
-          hidden && !menuOpen && '-translate-y-full',
-          scrolled || menuOpen
-            ? 'border-b border-hairline/70 bg-midnight/85 backdrop-blur-md'
-            : 'border-b border-transparent bg-transparent'
-        )}
-      >
-        <div className="shell flex h-16 items-center justify-between gap-6 md:h-20">
-          {/* Wordmark */}
-          <Link
-            href="/"
-            className="group flex items-baseline gap-1.5 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold md:gap-2"
-          >
-            <span
-              className="font-display text-sm font-semibold tracking-[0.34em] text-ivory transition-colors duration-300 group-hover:text-gold md:text-base"
-              dir="ltr"
+      <header className={cn('obsidian-header fixed inset-x-0 top-0 z-[60] transition-colors duration-500', scrolled && 'obsidian-header-scrolled')}>
+        <div className="obsidian-header-inner">
+          <div className="obsidian-header-left">
+            <button
+              type="button"
+              aria-expanded={searchOpen}
+              aria-label={t('search')}
+              onClick={() => setSearchOpen((open) => !open)}
+              className="header-search-trigger"
             >
-              OBSIDIAN
-            </span>
-            <span className="h-1.5 w-1.5 shrink-0 bg-gold" aria-hidden="true" />
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.3" stroke="currentColor" strokeWidth="1.35"/><path d="m15.5 15.5 4.2 4.2" stroke="currentColor" strokeWidth="1.35" strokeLinecap="round"/></svg>
+              <span>{t('search')}</span>
+            </button>
+            <nav aria-label={t('menu')} className="header-primary-nav">
+              <Link href="/inventory">{t('models')}</Link>
+              <Link href="/about">{t('design')}</Link>
+            </nav>
+          </div>
+
+          <Link href="/" className="obsidian-wordmark" aria-label="OBSIDIAN home" dir="ltr">
+            <span>OBSIDIAN</span><i aria-hidden="true" />
           </Link>
 
-          {/* Desktop navigation */}
-          <nav aria-label={t('menu')} className="hidden md:block">
-            <ul className="flex items-center gap-8 lg:gap-10">
-              {NAV_ITEMS.map((item) => (
-                <li key={item.key}>
-                  <Link
-                    href={item.href}
-                    aria-current={isActive(item.href) ? 'page' : undefined}
-                    className={cn(
-                      'relative py-2 font-body text-[0.7rem] font-medium uppercase tracking-[0.2em] transition-colors duration-300',
-                      isActive(item.href)
-                        ? 'text-gold'
-                        : 'text-ivory-dim hover:text-ivory'
-                    )}
-                  >
-                    {t(item.key)}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </nav>
-
-          <div className="flex items-center gap-4 md:gap-6">
-            {/* Locale switch — preserves path + query */}
-            <div
-              role="group"
-              aria-label={t('language')}
-              className="hidden items-center gap-1 sm:flex"
-              dir="ltr"
-            >
-              {routing.locales.map((code) => (
-                <Link
-                  key={code}
-                  href={pathname}
-                  locale={code}
-                  data-preserve-search
-                  lang={code}
-                  hrefLang={code}
-                  aria-current={locale === code ? 'true' : undefined}
-                  className={cn(
-                    'px-1.5 py-1 font-body text-[0.65rem] font-medium tracking-[0.16em] uppercase transition-colors duration-300',
-                    locale === code
-                      ? 'text-gold'
-                      : 'text-ivory-faint hover:text-ivory'
-                  )}
-                >
-                  {code}
-                </Link>
-              ))}
-            </div>
-
-            <span
-              aria-hidden="true"
-              className="hidden h-4 w-px bg-hairline sm:block"
-            />
-
-            <span className="hidden lg:inline-flex">
-              <Button href="/contact" variant="outline" size="md">
-                {t('bookViewing')}
-              </Button>
-            </span>
-
-            {/* Mobile burger */}
+          <div className="obsidian-header-actions">
+            <Link href="/inventory/aurelia-gt" className="configure-link">{t('configure')}<span aria-hidden="true">↗</span></Link>
             <button
-              ref={burgerRef}
+              ref={menuButtonRef}
               type="button"
+              className={cn('menu-trigger', menuOpen && 'menu-trigger-open')}
               aria-expanded={menuOpen}
               aria-haspopup="dialog"
-              aria-controls="mobile-menu"
+              aria-controls="obsidian-menu"
               aria-label={menuOpen ? t('close') : t('openMenu')}
               onClick={() => setMenuOpen((open) => !open)}
-              className="relative flex h-10 w-10 flex-col items-center justify-center gap-1.5 md:hidden"
             >
-              <span
-                className={cn(
-                  'block h-px w-6 bg-ivory transition-all duration-400 ease-luxe',
-                  menuOpen && 'translate-y-[3.5px] rotate-45'
-                )}
-              />
-              <span
-                className={cn(
-                  'block h-px w-6 bg-ivory transition-all duration-400 ease-luxe',
-                  menuOpen && '-translate-y-[3.5px] -rotate-45'
-                )}
-              />
+              <span /><span /><b>{menuOpen ? t('close') : t('menu')}</b>
             </button>
           </div>
         </div>
+
+        <AnimatePresence>
+          {searchOpen && (
+            <motion.form
+              action={`/${locale}/inventory`}
+              method="get"
+              initial={{opacity: 0, y: -8}}
+              animate={{opacity: 1, y: 0}}
+              exit={{opacity: 0, y: -8}}
+              transition={{duration: 0.25}}
+              className="header-search-panel"
+              onSubmit={() => setSearchOpen(false)}
+            >
+              <label htmlFor="header-search-input">{t('search')}</label>
+              <input ref={searchRef} id="header-search-input" name="search" type="search" placeholder={t('searchPlaceholder')} />
+              <button type="submit" aria-label={t('search')}>↗</button>
+            </motion.form>
+          )}
+        </AnimatePresence>
       </header>
 
-      {/* Mobile full-screen menu */}
       <AnimatePresence>
         {menuOpen && (
           <motion.div
-            id="mobile-menu"
+            ref={menuDialogRef}
+            id="obsidian-menu"
             role="dialog"
             aria-modal="true"
             aria-label={t('menu')}
             initial={{opacity: 0}}
             animate={{opacity: 1}}
             exit={{opacity: 0}}
-            transition={{duration: 0.3, ease: EASE}}
-            className="fixed inset-0 z-[55] flex flex-col bg-midnight pt-24 pb-10 md:hidden"
+            transition={{duration: 0.28, ease: EASE}}
+            className="obsidian-menu-overlay"
           >
-            <nav aria-label={t('menu')} className="shell flex-1 overflow-y-auto">
-              <ul className="space-y-1">
+            <div className="obsidian-menu-content">
+              <p className="eyebrow">OBSIDIAN · ALGIERS</p>
+              <nav aria-label={t('menu')}>
                 {NAV_ITEMS.map((item, index) => (
-                  <motion.li
-                    key={item.key}
-                    initial={{y: 28, opacity: 0}}
-                    animate={{y: 0, opacity: 1}}
-                    transition={{
-                      delay: 0.06 + index * 0.06,
-                      duration: 0.55,
-                      ease: EASE
-                    }}
-                  >
-                    <Link
-                      href={item.href}
-                      aria-current={isActive(item.href) ? 'page' : undefined}
-                      onClick={() => setMenuOpen(false)}
-                      className={cn(
-                        'block py-2.5 font-display text-[clamp(2rem,10vw,3rem)] font-semibold uppercase transition-colors duration-300',
-                        isActive(item.href) ? 'text-gold' : 'text-ivory'
-                      )}
-                    >
-                      {t(item.key)}
+                  <motion.div key={item.key} initial={{opacity: 0, y: 22}} animate={{opacity: 1, y: 0}} transition={{delay: index * 0.055, duration: 0.48, ease: EASE}}>
+                    <Link href={item.href} aria-current={isActive(item.href) ? 'page' : undefined} onClick={() => setMenuOpen(false)}>
+                      <span>0{index + 1}</span>{t(item.key)}<i aria-hidden="true">↗</i>
                     </Link>
-                  </motion.li>
+                  </motion.div>
                 ))}
-              </ul>
-            </nav>
-
-            <motion.div
-              initial={{y: 20, opacity: 0}}
-              animate={{y: 0, opacity: 1}}
-              transition={{delay: 0.4, duration: 0.5, ease: EASE}}
-              className="shell mt-8 space-y-6 border-t border-hairline pt-6"
-            >
-              <div
-                role="group"
-                aria-label={t('language')}
-                className="flex items-center gap-3"
-                dir="ltr"
-              >
-                {routing.locales.map((code) => (
-                  <Link
-                    key={code}
-                    href={pathname}
-                    locale={code}
-                    data-preserve-search
-                    lang={code}
-                    hrefLang={code}
-                    aria-current={locale === code ? 'true' : undefined}
-                    onClick={() => setMenuOpen(false)}
-                    className={cn(
-                      'px-2 py-1.5 text-xs font-medium tracking-[0.16em] uppercase transition-colors',
-                      locale === code
-                        ? 'text-gold'
-                        : 'text-ivory-faint hover:text-ivory'
-                    )}
-                  >
-                    {code}
-                  </Link>
-                ))}
+              </nav>
+              <div className="obsidian-menu-bottom">
+                <div role="group" aria-label={t('language')} dir="ltr" className="header-languages">
+                  {routing.locales.map((code) => (
+                    <Link key={code} href={pathname} locale={code} lang={code} hrefLang={code} data-preserve-search aria-current={locale === code ? 'true' : undefined} onClick={() => setMenuOpen(false)}>
+                      {code}
+                    </Link>
+                  ))}
+                </div>
+                <p>{t('menuNote')}</p>
               </div>
-
-              <Button
-                href="/contact"
-                variant="gold"
-                size="lg"
-                className="w-full"
-                onClick={() => setMenuOpen(false)}
-              >
-                {t('bookViewing')}
-              </Button>
-            </motion.div>
+            </div>
+            <button className="obsidian-menu-close" type="button" onClick={() => setMenuOpen(false)} aria-label={t('close')}>×</button>
           </motion.div>
         )}
       </AnimatePresence>

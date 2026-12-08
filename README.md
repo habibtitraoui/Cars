@@ -14,8 +14,10 @@ ScrollTrigger**, **Framer Motion**, **Lenis** and **next-intl**.
   `entrance` signal so the hero choreography starts exactly as the curtain lifts
 - 🎞 Page-transition curtain with intercepted client-side navigation and
   back/forward handling
-- 🧭 Fixed auto-hiding navigation, animated full-screen mobile menu,
-  locale switcher that preserves the current page and query string
+- 🧭 Transparent cinematic navigation with collection search, responsive
+  full-screen menu, and a locale switcher that preserves the current page and query string
+- 🎞 Six-scene scroll-driven homepage journey with pinned reveals, crossfades,
+  data-led vehicle callouts, power-curve visualization, and reduced-motion support
 - 🏎 Static vehicle catalogue (9 motorcars) with search, category filters
   and sorting
 - 📄 Individual vehicle pages with galleries, spec sheets, equipment lists,
@@ -70,9 +72,9 @@ npm run typecheck
 
 | Token       | Value     | Role                                   |
 | ----------- | --------- | -------------------------------------- |
-| `midnight`  | `#08090B` | Page background                        |
-| `graphite`  | `#181A1F` | Raised surfaces                        |
-| `gold`      | `#C6A36B` | Champagne accent, eyebrows, CTAs       |
+| `midnight`  | `#0B0D10` | Page background                        |
+| `graphite`  | `#171B20` | Raised surfaces                        |
+| `gold`      | `#D4A84F` | Gold accent, eyebrows, CTAs            |
 | `ivory`     | `#F4F3EF` | Primary text                           |
 
 Typography: **Archivo** (display), **Inter** (body), **Cormorant Garamond**
