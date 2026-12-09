@@ -1,0 +1,74 @@
+{
+  "total": 217.873,
+  "video": "/tmp/obsidian-rec/page@1749d46245ffc0026aafd9e349f20422.webm",
+  "segments": [
+    {
+      "name": "hero",
+      "t": 0.86
+    },
+    {
+      "name": "lighting",
+      "t": 13.32
+    },
+    {
+      "name": "control",
+      "t": 18.01
+    },
+    {
+      "name": "performance",
+      "t": 26.79
+    },
+    {
+      "name": "nightvision",
+      "t": 32.98
+    },
+    {
+      "name": "finale",
+      "t": 39.52
+    },
+    {
+      "name": "featured",
+      "t": 48.72
+    },
+    {
+      "name": "gallery",
+      "t": 62.34
+    },
+    {
+      "name": "experience",
+      "t": 70.51
+    },
+    {
+      "name": "quote",
+      "t": 74.06
+    },
+    {
+      "name": "collection",
+      "t": 86.45
+    },
+    {
+      "name": "vehicle",
+      "t": 144.69
+    },
+    {
+      "name": "showroom",
+      "t": 163.72
+    },
+    {
+      "name": "about",
+      "t": 180.8
+    },
+    {
+      "name": "contact",
+      "t": 197.06
+    },
+    {
+      "name": "outro",
+      "t": 211.45
+    },
+    {
+      "name": "END",
+      "t": 217.87
+    }
+  ]
+}
